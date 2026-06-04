@@ -1,0 +1,110 @@
+import { generateMetadata } from "@/lib/seo";
+import { MapPin, CheckCircle } from "lucide-react";
+import Link from "next/link";
+import { BUSINESS_INFO, getBreadcrumbSchema } from "@/lib/schema";
+
+export const metadata = generateMetadata({
+  title: "HVAC Contractor in Sumner, WA | Washington HVAC",
+  description: "Certified heating & air conditioning repair and replacements in Sumner, WA. Furnace maintenance and AC tune-ups. Transparent pricing, licensed team.",
+  path: "/service-areas/sumner",
+});
+
+export default function SumnerAreaPage() {
+  const city = "Sumner";
+  const landmark = "Sumner's Historic Main Street and surrounding residential neighborhoods";
+  
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", item: "/" },
+    { name: "Service Areas", item: "/service-areas" },
+    { name: city, item: `/service-areas/sumner` },
+  ]);
+
+  return (
+    <div className="bg-primary text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
+
+      {/* Header */}
+      <section className="relative py-20 border-b border-slate-800 bg-slate-950/60 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-accent/5 blur-[80px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-4">
+          <span className="text-xs font-black uppercase tracking-widest text-accent font-heading flex items-center justify-center gap-1.5">
+            <MapPin className="w-4.5 h-4.5" />
+            Vintage & Modern System Specialists
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-white leading-tight">
+            HVAC Services in {city}, WA
+          </h1>
+          <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Preserving indoor air quality and system durability for Sumner homeowners with NATE-certified seasonal maintenance and upfront system repairs.
+          </p>
+        </div>
+      </section>
+
+      {/* Content */}
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-4">
+              <h2 className="text-2xl sm:text-3xl font-black font-heading text-white tracking-tight">
+                Furnace Care & AC Solutions in Sumner
+              </h2>
+              <p className="text-slate-350 text-sm sm:text-base leading-relaxed">
+                Sumner's mix of historic houses and new residential builds requires an HVAC contractor who can adapt. We specialize in retrofitting older homes with zoned ductless mini-splits that avoid damaging plaster walls, and maintaining traditional gas furnaces with precision safety checks. We serve customers near {landmark} with priority dispatcher responses.
+              </p>
+            </div>
+
+            <div className="space-y-6">
+              <h3 className="text-xl font-bold font-heading text-white">HVAC Support in Sumner:</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-300">
+                <div className="flex items-center space-x-2.5">
+                  <CheckCircle className="w-4.5 h-4.5 text-accent flex-shrink-0" />
+                  <span>Furnace Safe Igniter Repairs</span>
+                </div>
+                <div className="flex items-center space-x-2.5">
+                  <CheckCircle className="w-4.5 h-4.5 text-accent flex-shrink-0" />
+                  <span>Zoned Ductless Cooling Upgrades</span>
+                </div>
+                <div className="flex items-center space-x-2.5">
+                  <CheckCircle className="w-4.5 h-4.5 text-accent flex-shrink-0" />
+                  <span>Condenser Electrical Relay Repairs</span>
+                </div>
+                <div className="flex items-center space-x-2.5">
+                  <CheckCircle className="w-4.5 h-4.5 text-accent flex-shrink-0" />
+                  <span>20-point Seasonal System Tune-ups</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Booking Callout */}
+          <div className="lg:col-span-5">
+            <div className="bg-slate-900 border border-slate-855 p-6 sm:p-8 rounded-2xl space-y-6 sticky top-24">
+              <h3 className="text-xl font-bold font-heading text-white">Schedule Sumner HVAC Support</h3>
+              <p className="text-xs text-slate-400">
+                We pull all local municipal installation permits on your behalf.
+              </p>
+              <hr className="border-slate-800" />
+              <div className="flex flex-col space-y-3">
+                <a
+                  href={BUSINESS_INFO.phoneFormatted}
+                  className="w-full inline-flex items-center justify-center space-x-2 py-4 rounded-xl font-black font-heading text-primary bg-secondary hover:bg-secondary/90 transition-colors text-center font-heading"
+                >
+                  <span>Call (360) 323-1444</span>
+                </a>
+                <Link
+                  href="/contact"
+                  className="w-full inline-flex items-center justify-center space-x-2 py-4 rounded-xl font-bold font-heading text-white bg-slate-950 border border-slate-800 hover:border-slate-700 transition-colors text-center font-heading"
+                >
+                  <span>Request online booking</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
